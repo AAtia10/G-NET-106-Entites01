@@ -1,10 +1,17 @@
-﻿namespace Entities01
+﻿using c_entities01;
+
+namespace Entities01
 {
     internal class Program
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            using (AppDbContext db = new AppDbContext())
+            {
+                db.Database.EnsureCreated();
+
+                Console.WriteLine("Database Created Successfully!");
+            }
         }
     }
 }
